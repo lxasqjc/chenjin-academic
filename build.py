@@ -144,7 +144,10 @@ def build_map(site, pubs):
     out.append(f'<path class="trajectory" d="{smooth_path(lead)}" pathLength="1"/>')
     # dots
     for i, d in enumerate(dots):
-        tip = json.dumps({"t": d["title"], "v": d["venue"], "r": TIER_ROLE[d["tier"]]})
+        tip = {"t": d["title"], "v": d["venue"], "r": TIER_ROLE[d["tier"]]}
+        if (ROOT / f"static/img/work/{d['id']}.jpg").exists():   # featured figure, shown in the hover card
+            tip["i"] = f"/img/work/{d['id']}.jpg"
+        tip = json.dumps(tip)
         cls = "dot" + (" dot-lead" if d["tier"] == "L" else "") + (" dot-future" if d["id"] == "dime" else "")
         out.append(f'<a class="{cls}" href="{d["href"]}" data-tip="{html.escape(tip)}" style="--i:{i}">'
                    f'<title>{html.escape(d["label"])}: {html.escape(d["title"])} ({html.escape(d["venue"])})</title>'
@@ -186,8 +189,7 @@ def main():
     env.filters["md"] = md_inline
     env.filters["authors"] = author_html
     today = dt.date.today()
-    common = dict(site=site, profile=site["profile"], seo=site["seo"],
-                  updated=today.strftime("%-d %B %Y"), year=today.year)
+    common = dict(site=site, profile=site["profile"], seo=site["seo"], year=today.year)
 
     if DIST.exists():
         shutil.rmtree(DIST)

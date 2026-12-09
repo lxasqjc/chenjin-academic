@@ -34,7 +34,7 @@
 <footer class="site-footer wrap" id="contact">
   <h2 class="footer-title">Contact</h2>
   <p class="links">{% for l in profile.links %}<a href="{{ l.url }}"{% if l.url.startswith('http') %} rel="me noopener"{% endif %}>{{ l.label }}</a>{% endfor %}</p>
-  <p class="meta">{{ profile.name }} · {{ profile.location }} · Last updated {{ updated }}</p>
+  <p class="meta">{{ profile.name }} · {{ profile.location }}</p>
 </footer>
 {% block scripts %}{% endblock %}
 </body>

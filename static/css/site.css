@@ -90,6 +90,9 @@ figcaption { font-size: 14px; color: var(--soft); margin-top: 10px; }
 .tip { position: absolute; z-index: 5; max-width: 300px; background: var(--card); border: 1px solid var(--line);
   border-radius: 12px; box-shadow: 0 12px 34px rgba(20,20,19,.14); padding: 10px 13px; font-size: 13.5px;
   line-height: 1.4; pointer-events: none; }
+.tip.has-img { width: 300px; max-width: 300px; }
+.tip img { display: block; width: 100%; height: auto; max-height: 172px; object-fit: contain; background: #fff;
+  border: 1px solid var(--line); border-radius: 8px; margin-bottom: 9px; }
 .tip b { display: block; font-weight: 620; margin-bottom: 3px; }
 .tip span { color: var(--faint); }
 
