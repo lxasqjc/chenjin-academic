@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} · {{ profile.name }}{% endblock %}
+{% block description %}{{ note.summary }}{% endblock %}
+{% block main %}
+<article class="note">
+  <p class="eyebrow">Side project · {{ note.date }}</p>
+  <h1>{{ note.title }}</h1>
+  {{ body }}
+  <p class="more"><a href="/">← Back to the home page</a></p>
+</article>
+{% endblock %}

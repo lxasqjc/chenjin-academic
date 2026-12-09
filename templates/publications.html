@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Publications · {{ profile.name }}{% endblock %}
+{% block description %}Publications by {{ profile.name }} on self-improving agents, LLM reasoning, diffusion and multimodal models, and computer vision.{% endblock %}
+{% block path %}/publications/{% endblock %}
+{% block main %}
+<section class="page-head">
+  <p class="eyebrow">Publications</p>
+  <h1>Papers</h1>
+  <p class="lede">{{ count }} papers, newest first. * equal contribution. The full record is on <a href="https://scholar.google.co.uk/citations?user=4on9TiAAAAAJ">Google Scholar</a>.</p>
+</section>
+{% for year, items in years %}
+<section class="pub-year" aria-labelledby="y{{ year }}">
+  <h2 id="y{{ year }}" class="year">{{ year }}</h2>
+  <ol class="pubs">
+    {% for p in items %}
+    <li class="pub" id="{{ p.id }}">
+      <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+      <p class="authors">{{ p | authors }}</p>
+      <p class="pub-meta"><span class="venue-tag">{{ p.venue_full }}</span>
+        {% for k, label in [('paper','Paper'),('arxiv','arXiv'),('page','Project page'),('code','Code'),('video','Video')] %}{% if p.links[k] and not (k == 'paper') %}<a href="{{ p.links[k] }}">{{ label }}</a>{% endif %}{% endfor %}
+      </p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+{% endblock %}

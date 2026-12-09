@@ -1,0 +1,205 @@
+# Everything on the home page comes from this file (publications live in publications.yaml).
+# Text fields accept inline Markdown: [links](https://...), *italic*, **bold**.
+# Public site: keep internal project names, unpublished results and method details out of this repo.
+
+profile:
+  name: Chen Jin
+  role: Associate Principal AI Scientist
+  org: AstraZeneca
+  location: Cambridge, UK
+  email: jinchen0227@gmail.com
+  photo: img/chen-jin.jpg
+  links:
+    - { label: Email, url: "mailto:jinchen0227@gmail.com" }
+    - { label: Google Scholar, url: "https://scholar.google.co.uk/citations?user=4on9TiAAAAAJ" }
+    - { label: GitHub, url: "https://github.com/lxasqjc" }
+    - { label: LinkedIn, url: "https://www.linkedin.com/in/chen-jin-33287593/" }
+    - { label: X, url: "https://twitter.com/Jinchen027" }
+
+seo:
+  title: "Chen Jin · AI that learns from experience"
+  description: "Chen Jin is an Associate Principal AI Scientist at AstraZeneca working on self-improving scientific agents, inference-time compute and generative multimodal models."
+  url: "https://chenjin.netlify.app"
+
+hero:
+  eyebrow: "Associate Principal AI Scientist · AstraZeneca · Cambridge, UK"
+  headline: "Building AI that learns from experience."
+  lede: "Self-improving scientific agents, inference-time compute and generative models, taken from the method to real R&D."
+
+bio:
+  - >-
+    I'm Chen, an AI research scientist at [AstraZeneca](https://www.astrazeneca.com/r-d/data-science-and-ai.html)
+    in Cambridge, UK. I work on AI that gets better with experience: agents that keep improving at
+    scientific work without retraining or answer labels, models that decide how much compute a problem
+    deserves at inference time, and multimodal models that learn from what generative models already know.
+  - >-
+    I build my research end to end, from the method and the agent harness to large-scale evaluation and the
+    paper. Recent first-author work includes [Lavender](https://astrazeneca.github.io/vlm/) (ICML 2025),
+    which post-trains vision–language models with Stable Diffusion's attention,
+    [CoRefine](https://arxiv.org/abs/2602.08948), a small controller that tells a frozen LLM when to stop
+    refining, and [DiME](#dime), a memory with which a fixed agent keeps improving from its own scientific
+    work. I also take this work into R&D, from clinical-trial protocol generation
+    [featured in Anthropic's Claude for Life Sciences](https://www.anthropic.com/news/healthcare-life-sciences)
+    to expert-in-the-loop evaluation that won AstraZeneca's company-wide AI hackathon.
+  - >-
+    Before AstraZeneca I was a postdoc at UCL's
+    [Centre for Medical Image Computing](https://www.ucl.ac.uk/medical-image-computing/) with
+    [Daniel Alexander](http://www0.cs.ucl.ac.uk/staff/d.alexander/), working on efficient segmentation of
+    ultra-high-resolution images and on learning from noisy labels, often with
+    [Ryutaro Tanno](https://ryutarotanno.com/). I came to machine learning from the physical sciences: my
+    PhD in computational geoscience at [Heriot-Watt University](https://www.hw.ac.uk/) combined
+    multi-scale imaging, 3D reconstruction and fluid simulation of rock.
+
+# Research map: one lane per programme (bottom to top = the order I moved through them).
+# Each publication or project with `map: true` in its data appears as a dot; size = my role.
+journey:
+  title: "Research journey"
+  caption: "Each dot is a paper or project, coloured by programme and sized by my role. Hover or tap for details."
+  eras:
+    - { label: "PhD · Edinburgh", from: 2015.0, to: 2018.9 }
+    - { label: "UCL", from: 2019.2, to: 2022.9 }
+    - { label: "AstraZeneca", from: 2022.95, to: 2027.0 }
+
+programmes:
+  - id: agents
+    title: "Self-improving scientific agents"
+    lane: "Self-improving agents"
+    colour: "#048c9f"
+    blurb: "Agents that accumulate methodology from their own investigations, and the evaluations that tell us whether they really improved."
+    items:
+      - id: dime
+        icon: memory
+        title: "DiME: Distilled Memory Evolution"
+        role: First author
+        desc: "A memory that lets a fixed language-model agent keep improving over repeated scientific investigations, without retraining or correct-answer labels. Tested on open-ended bioinformatics problems and a translational study in Crohn's disease."
+        links:
+          - { note: "Paper forthcoming" }
+        map: { date: 2026.85, tier: L, label: "DiME", venue: "forthcoming" }
+      - id: buildabench
+        icon: evaluate
+        title: "Expert-in-the-loop evaluation"
+        role: Technical lead
+        desc: "BuildABench lets scientists turn their expertise into benchmarks and run them against AI systems. It won AstraZeneca's company-wide AI hackathon."
+        links:
+          - { text: "Talk", url: "https://youtu.be/maTiyumBiDk?si=vscFaBRvCu-1s8nS&t=1000", venue: "van der Schaar Lab 2025" }
+      - id: agent-infra
+        icon: stack
+        title: "Scientific agent infrastructure"
+        role: Lead engineer
+        desc: "Self-hosted open-weight models and a fleet of scientific agent services, with fixes merged upstream into Stanford's Biomni."
+        links:
+          - { text: "Biomni contributions", url: "https://github.com/snap-stanford/Biomni/issues?q=state%3Aclosed%20is%3Apr%20author%3Alxasqjc", venue: "GitHub" }
+
+  - id: reasoning
+    title: "Reasoning and inference-time compute"
+    lane: "Reasoning & inference"
+    colour: "#1854be"
+    blurb: "Spending test-time compute where it helps, and keeping LLM outputs faithful."
+    items:
+      - id: corefine
+        icon: gauge
+        title: "CoRefine: confidence-guided self-refinement"
+        role: First author
+        desc: "A 211k-parameter controller reads a frozen LLM's confidence and decides whether to halt, re-examine or switch approach, reaching competitive accuracy with about 190× fewer tokens than 512-sample decoding."
+        links:
+          - { pub: corefine, text: "Paper" }
+      - id: ensembles
+        icon: merge
+        title: "Ensembles and decoding"
+        desc: "Test-time ensembling that balances diversity and consistency, and decoding that contrasts retrieval heads to reduce hallucination."
+        links:
+          - { pub: dmoa, text: "Dynamic Mixture of Agents" }
+          - { pub: decore, text: "DeCoRe" }
+      - id: dlm
+        icon: tokens
+        title: "Diffusion language models"
+        desc: "Faster and steadier parallel decoding for diffusion language models."
+        links:
+          - { pub: flipflop, text: "Stop the Flip-Flop" }
+          - { pub: lrd, text: "Latent Refinement Decoding" }
+
+  - id: generative
+    title: "Generative and multimodal models"
+    lane: "Generative & multimodal"
+    colour: "#d96a10"
+    blurb: "Using what diffusion models know to train, ground and steer other models."
+    items:
+      - id: lavender
+        icon: align
+        title: "Diffusion instruction tuning (Lavender)"
+        role: First author
+        desc: "Post-trains vision–language models by aligning their text–vision attention with Stable Diffusion's: up to 30% gains, and 68% on out-of-distribution medical QA, from 0.13M examples."
+        links:
+          - { text: "Project page", url: "https://astrazeneca.github.io/vlm/" }
+          - { pub: lavender, text: "Paper" }
+      - id: mcpl
+        icon: concepts
+        title: "Multi-concept prompt learning"
+        role: First author
+        desc: "Learns several object-level concepts from a single sentence–image pair, without masks."
+        links:
+          - { text: "Project page", url: "https://astrazeneca.github.io/mcpl.github.io/" }
+          - { pub: mcpl, text: "Paper" }
+      - id: faithful
+        icon: patch
+        title: "Faithful generation"
+        desc: "Diffusion that hallucinates less and follows causal controls, and realistic synthetic hallucinations to measure it."
+        links:
+          - { pub: localdiff, text: "Local Diffusion" }
+          - { pub: causal, text: "Causal-Adapter" }
+          - { pub: hallugen, text: "HalluGen" }
+      - id: frozen-diffusion
+        icon: helix
+        title: "Frozen diffusion models as tools"
+        desc: "Open-set grounded segmentation from a frozen model's cross-attention, and more diverse protein motifs from a frozen denoiser."
+        links:
+          - { pub: segment-anyword, text: "Segment Anyword" }
+          - { pub: pgel, text: "Protein generation" }
+
+  - id: vision
+    title: "Efficient and reliable computer vision"
+    lane: "Computer vision"
+    colour: "#7d8f3c"
+    blurb: "Where I started in machine learning: seeing more with less compute and fewer clean labels."
+    items:
+      - id: where-to-look
+        icon: fovea
+        title: "Learning where to look"
+        role: First author
+        desc: "Learned sampling that spends pixels where segmentation is hard, so ultra-high-resolution images can be segmented on limited compute."
+        links:
+          - { pub: foveation, text: "Foveation" }
+          - { pub: downsample, text: "Learning to Downsample" }
+      - id: noisy-labels
+        icon: contours
+        title: "Learning from noisy labels"
+        desc: "Separating each annotator's errors from the true segmentation."
+        links:
+          - { pub: humanerror, text: "Human error in segmentation" }
+      - id: digital-rock
+        icon: rock
+        title: "Digital rock"
+        role: PhD
+        desc: "Machine learning for multi-scale image fusion, 3D reconstruction and fluid simulation of porous rock."
+        links:
+          - { note: "PhD thesis, Heriot-Watt University 2017" }
+        map: { date: 2016.5, tier: L, label: "Digital rock", venue: "PhD thesis" }
+
+news:
+  - { when: "2026", text: "Causal-Adapter and Stop the Flip-Flop accepted at ICML 2026, Latent Refinement Decoding at NeurIPS 2026 and HalluGen at CVPR 2026." }
+  - { when: "2026", text: "ICML 2026 Gold Reviewer (top 25% of reviewers)." }
+  - { when: "2026", text: "AstraZeneca R&D Award, with the team behind our agentic target-discovery platform." }
+  - { when: "Feb 2026", text: "[CoRefine](https://arxiv.org/abs/2602.08948) preprint: confidence-guided self-refinement for adaptive test-time compute." }
+  - { when: "Dec 2025", text: "1st place in AstraZeneca's company-wide AI hackathon with BuildABench, and a [talk at the van der Schaar Lab](https://youtu.be/maTiyumBiDk?si=vscFaBRvCu-1s8nS&t=1000)." }
+  - { when: "May 2025", text: "[Lavender](https://astrazeneca.github.io/vlm/) and [Segment Anyword](https://openreview.net/forum?id=9bzgpYtQZn) accepted at ICML 2025." }
+  - { when: "Jan 2025", text: "[Dynamic Mixture of Agents](https://openreview.net/forum?id=Dl6nkKKvlX) accepted at ICLR 2025." }
+
+talks:
+  - { when: "Dec 2025", title: "Why don't clinicians and ML researchers work together more? (Benchmarks)", where: "Revolutionising Healthcare seminar, van der Schaar Lab", url: "https://youtu.be/maTiyumBiDk?si=vscFaBRvCu-1s8nS&t=1000" }
+  - { when: "Jul 2021", title: "Foveation for efficient segmentation", where: "Project host, MedICSS summer school", url: "https://medicss.cs.ucl.ac.uk/projects-2021/#foveation" }
+  - { when: "2021", title: "Guest lecture", where: "IPMI 2021" }
+
+service:
+  - "**ICML 2026 Gold Reviewer** (top 25% of reviewers)."
+  - "Reviewer for ICML, ICLR, NeurIPS, CVPR, ACL Rolling Review, BMVC, MICCAI and IEEE Transactions on Image Processing."
+  - "Supervised one PhD and four MSc students at UCL."
