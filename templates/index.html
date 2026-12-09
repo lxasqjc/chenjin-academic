@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block head %}<script type="application/ld+json">{{ person_ld }}</script>{% endblock %}
+{% block main %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="eyebrow">{{ site.hero.eyebrow }}</p>
+    <h1 id="hero-title">{{ site.hero.headline }}</h1>
+    <p class="lede">{{ site.hero.lede }}</p>
+  </div>
+  <img class="portrait" src="/{{ profile.photo }}" width="148" height="148" alt="Portrait of {{ profile.name }}">
+</section>
+
+<section class="bio">
+  {% for para in site.bio %}<p>{{ para | md }}</p>{% endfor %}
+  <p class="links">{% for l in profile.links %}<a href="{{ l.url }}"{% if l.url.startswith('http') %} rel="me noopener"{% endif %}>{{ l.label }}</a>{% endfor %}</p>
+</section>
+
+<section class="journey" aria-labelledby="journey-h">
+  <h2 id="journey-h" class="section-title">{{ site.journey.title }}</h2>
+  <figure>
+    <div class="journey-scroll">{{ journey_svg }}</div>
+    <figcaption>{{ site.journey.caption }} <span class="swipe">Swipe left for earlier work.</span>
+      <span class="sizes" aria-hidden="true"><i class="s-L"></i>first or lead author <i class="s-M"></i>second, last or co-first <i class="s-S"></i>co-author</span>
+    </figcaption>
+  </figure>
+  <div class="tip" role="tooltip" hidden></div>
+</section>
+
+<section class="research" id="research" aria-labelledby="research-h">
+  <h2 id="research-h" class="section-title">Selected work</h2>
+  <p class="jump">{% for prog in site.programmes %}<a href="#{{ prog.id }}">{{ prog.title }}</a>{% endfor %}<a href="/publications/">All publications</a></p>
+  {% for prog in site.programmes %}
+  <section class="programme" id="{{ prog.id }}" style="--c: {{ prog.colour }}">
+    <h3 class="programme-title">{{ prog.title }}</h3>
+    <p class="programme-blurb">{{ prog.blurb | md }}</p>
+    <ul class="items">
+      {% for item in prog["items"] %}
+      <li class="item" id="{{ item.id }}">
+        <div class="icon-box">{{ icon(item.icon) }}</div>
+        <div class="item-body">
+          <h4>{{ item.title }}{% if item.role %} <span class="role">{{ item.role }}</span>{% endif %}</h4>
+          <p class="desc">{{ item.desc | md }}</p>
+          {% if item.links %}<p class="item-links">{% for l in item.links %}{% if l.url %}<span><a href="{{ l.url }}">{{ l.text }}</a>{% if l.venue %} <span class="venue">{{ l.venue }}</span>{% endif %}</span>{% else %}<span class="venue">{{ l.note }}</span>{% endif %}{% endfor %}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="more"><a href="/publications/">Full publication list →</a></p>
+</section>
+
+<section class="recent" aria-labelledby="recent-h">
+  <h2 id="recent-h" class="section-title">Recent</h2>
+  <dl class="dated">
+    {% for n in site.news %}<dt>{{ n.when }}</dt><dd>{{ n.text | md }}</dd>{% endfor %}
+  </dl>
+</section>
+
+<section class="talks" aria-labelledby="talks-h">
+  <h2 id="talks-h" class="section-title">Talks and service</h2>
+  <dl class="dated">
+    {% for t in site.talks %}<dt>{{ t.when }}</dt><dd>{% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %} <span class="venue">{{ t.where }}</span></dd>{% endfor %}
+  </dl>
+  <ul class="plain">{% for s in site.service %}<li>{{ s | md }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/js/site.js" defer></script>{% endblock %}

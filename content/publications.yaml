@@ -1,0 +1,175 @@
+# Full publication list (the /publications/ page) and the dots on the home-page research map.
+# id:     stable anchor (/publications/#id); old Hugo URLs /publication/<id>/ redirect here
+# date:   YYYY-MM, used for ordering and for the map position
+# lane:   programme id from site.yaml (agents | reasoning | generative | vision)
+# tier:   my role, which sets the dot size: L = first or lead author, M = second, last or co-first, S = co-author
+# equal:  authors marked * (equal contribution)
+# map_label / map_label_pos: optional short name and placement (above | below) for the map
+# Author names follow arXiv.
+
+- id: corefine
+  title: "CoRefine: Confidence-Guided Self-Refinement for Adaptive Test-Time Compute"
+  short: CoRefine
+  authors: [Chen Jin, Ryutaro Tanno, Tom Diethe, Philip Teare]
+  venue: "Preprint"
+  date: 2026-02
+  lane: reasoning
+  tier: L
+  links: { paper: "https://arxiv.org/abs/2602.08948" }
+
+- id: causal
+  title: "Causal-Adapter: Taming Text-to-Image Diffusion for Faithful Counterfactual Generation"
+  short: Causal-Adapter
+  authors: [Lei Tong, Zhihua Liu, Chaochao Lu, Dino Oglic, Tom Diethe, Philip Teare, Sotirios A. Tsaftaris, Chen Jin]
+  venue: "ICML 2026"
+  date: 2026-05
+  lane: generative
+  tier: M
+  links: { paper: "https://arxiv.org/abs/2509.24798", page: "https://leitong02.github.io/causaladapter/" }
+
+- id: flipflop
+  title: "Stop the Flip-Flop: Context-Preserving Verification for Fast Revocable Diffusion Decoding"
+  short: Stop the Flip-Flop
+  authors: [Yanzheng Xiang, Lan Wei, Yizhen Yao, Qinglin Zhu, Hanqi Yan, Chen Jin, Philip Teare, Dandan Zhang, Lin Gui, Amrutha Saseendran, Yulan He]
+  venue: "ICML 2026"
+  date: 2026-05
+  lane: reasoning
+  tier: S
+  links: { paper: "https://arxiv.org/abs/2602.06161" }
+
+- id: lrd
+  title: "Latent Refinement Decoding: Enhancing Diffusion-Based Language Models by Refining Belief States"
+  short: Latent Refinement Decoding
+  authors: [Qinglin Zhu, Yizhen Yao, Runcong Zhao, Yanzheng Xiang, Siya Qi, Amrutha Saseendran, Chen Jin, Philip Teare, Bin Liang, Yulan He, Lin Gui]
+  venue: "NeurIPS 2026"
+  date: 2026-09
+  lane: reasoning
+  tier: S
+  links: { paper: "https://arxiv.org/abs/2510.11052" }
+
+- id: hallugen
+  title: "HalluGen: Synthesizing Realistic and Controllable Hallucinations for Evaluating Image Restoration"
+  short: HalluGen
+  authors: [Seunghoi Kim, Henry F. J. Tregidgo, Chen Jin, Matteo Figini, Daniel C. Alexander]
+  venue: "CVPR 2026"
+  date: 2026-02
+  lane: generative
+  tier: S
+  links: { paper: "https://arxiv.org/abs/2512.03345" }
+
+- id: pgel
+  title: "Protein Generation with Embedding Learning for Motif Diversification"
+  short: Protein generation
+  authors: [Kevin Michalewicz, Chen Jin, Philip Teare, Tom Diethe, Mauricio Barahona, Barbara Bravi, Asher Mullokandov]
+  venue: "arXiv"
+  date: 2025-10
+  lane: generative
+  tier: M
+  map_label_pos: above
+  links: { paper: "https://arxiv.org/abs/2510.18790" }
+
+- id: decore
+  title: "DeCoRe: Decoding by Contrasting Retrieval Heads to Mitigate Hallucinations"
+  short: DeCoRe
+  authors: [Aryo Pradipta Gema, Chen Jin, Ahmed Abdulaal, Tom Diethe, Philip Teare, Beatrice Alex, Pasquale Minervini, Amrutha Saseendran]
+  venue: "Findings of EMNLP 2025"
+  date: 2025-08
+  lane: reasoning
+  tier: M
+  links: { paper: "https://arxiv.org/abs/2410.18860" }
+
+- id: segment-anyword
+  title: "Segment Anyword: Mask Prompt Inversion for Open-Set Grounded Segmentation"
+  short: Segment Anyword
+  authors: [Zhihua Liu, Amrutha Saseendran, Lei Tong, Xilin He, Fariba Yousefi, Nikolay Burlutskiy, Dino Oglic, Tom Diethe, Philip Teare, Huiyu Zhou, Chen Jin]
+  venue: "ICML 2025"
+  date: 2025-05
+  lane: generative
+  tier: M
+  links: { paper: "https://openreview.net/forum?id=9bzgpYtQZn", arxiv: "https://arxiv.org/abs/2505.17994" }
+
+- id: lavender
+  title: "Diffusion Instruction Tuning"
+  short: Lavender
+  authors: [Chen Jin, Ryutaro Tanno, Amrutha Saseendran, Tom Diethe, Philip Teare]
+  venue: "ICML 2025"
+  date: 2025-02
+  lane: generative
+  tier: L
+  links: { paper: "https://arxiv.org/abs/2502.06814", page: "https://astrazeneca.github.io/vlm/" }
+
+- id: dmoa
+  title: "Balancing Act: Diversity and Consistency in Large Language Model Ensembles"
+  short: Dynamic Mixture of Agents
+  authors: [Ahmed Abdulaal, Chen Jin, Nina Montaña-Brown, Aryo Pradipta Gema, Daniel C. Castro, Daniel C. Alexander, Philip Teare, Tom Diethe, Dino Oglic, Amrutha Saseendran]
+  venue: "ICLR 2025"
+  date: 2025-01
+  lane: reasoning
+  tier: M
+  map_label: DMoA
+  links: { paper: "https://openreview.net/forum?id=Dl6nkKKvlX" }
+
+- id: localdiff
+  title: "Tackling Structural Hallucination in Image Translation with Local Diffusion"
+  short: Local Diffusion
+  authors: [Seunghoi Kim, Chen Jin, Tom Diethe, Matteo Figini, Henry F. J. Tregidgo, Asher Mullokandov, Philip Teare, Daniel C. Alexander]
+  equal: [Seunghoi Kim, Chen Jin]
+  venue: "ECCV 2024"
+  note: "Oral"
+  date: 2024-07
+  lane: generative
+  tier: M
+  links: { paper: "https://arxiv.org/abs/2404.05980", code: "https://github.com/edshkim98/LocalDiffusion-Hallucination" }
+
+- id: mcpl
+  title: "An Image is Worth Multiple Words: Discovering Object Level Concepts using Multi-Concept Prompt Learning"
+  short: MCPL
+  authors: [Chen Jin, Ryutaro Tanno, Amrutha Saseendran, Tom Diethe, Philip Teare]
+  venue: "ICML 2024"
+  date: 2024-05
+  lane: generative
+  tier: L
+  links: { paper: "https://arxiv.org/abs/2310.12274", page: "https://astrazeneca.github.io/mcpl.github.io/", code: "https://github.com/AstraZeneca/MCPL", video: "https://www.youtube.com/watch?v=n4irrHj8xIA" }
+
+- id: downsample
+  title: "Learning to Downsample for Segmentation of Ultra-High Resolution Images"
+  short: Learning to Downsample
+  authors: [Chen Jin, Ryutaro Tanno, Thomy Mertzanidou, Eleftheria Panagiotaki, Daniel C. Alexander]
+  venue: "ICLR 2022"
+  date: 2022-01
+  lane: vision
+  tier: L
+  links: { paper: "https://openreview.net/forum?id=lobjb6Qw0p", page: "https://lxasqjc.github.io/learn-downsample.github.io/", code: "https://github.com/lxasqjc/Deformation-Segmentation", video: "https://recorder-v3.slideslive.com/?share=63834&s=2a9de36c-8627-40cd-9fa5-ef8accc61cca" }
+
+- id: humanerror
+  title: "Disentangling Human Error from the Ground Truth in Segmentation of Medical Images"
+  short: Human error in segmentation
+  authors: [Le Zhang, Ryutaro Tanno, Mou-Cheng Xu, Chen Jin, Joseph Jacob, Olga Ciccarelli, Frederik Barkhof, Daniel C. Alexander]
+  venue: "NeurIPS 2020"
+  date: 2020-10
+  lane: vision
+  tier: S
+  links: { paper: "https://arxiv.org/abs/2007.15963", code: "https://github.com/moucheng2017/Learn_Noisy_Labels_Medical_Images" }
+
+- id: foveation_ultrahigh
+  title: "Foveation for Segmentation of Ultra-High Resolution Images"
+  short: Foveation (extended)
+  authors: [Chen Jin, Ryutaro Tanno, Moucheng Xu, Thomy Mertzanidou, Daniel C. Alexander]
+  equal: [Chen Jin, Ryutaro Tanno]
+  venue: "arXiv"
+  date: 2020-07
+  lane: vision
+  tier: L
+  map: false
+  links: { paper: "https://arxiv.org/abs/2007.15124", code: "https://github.com/lxasqjc/Foveation-Segmentation" }
+
+- id: foveation
+  title: "Foveation for Segmentation of Mega-Pixel Histology Images"
+  short: Foveation
+  authors: [Chen Jin, Ryutaro Tanno, Moucheng Xu, Thomy Mertzanidou, Daniel C. Alexander]
+  equal: [Chen Jin, Ryutaro Tanno]
+  venue: "MICCAI 2020"
+  date: 2020-06
+  lane: vision
+  tier: L
+  links: { paper: "https://discovery.ucl.ac.uk/id/eprint/10113531/1/paper1822.pdf", code: "https://github.com/lxasqjc/Foveation-Segmentation", video: "https://youtu.be/MxaO9DtNeEQ" }

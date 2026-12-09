@@ -1,0 +1,25 @@
+# Old Hugo/Wowchemy URLs (site rebuilt December 2026)
+/publication/corefine/            /publications/#corefine            301
+/publication/decore/              /publications/#decore              301
+/publication/dmoa/                /publications/#dmoa                301
+/publication/downsample/          /publications/#downsample          301
+/publication/foveation/           /publications/#foveation           301
+/publication/foveation_ultrahigh/ /publications/#foveation_ultrahigh 301
+/publication/humanerror/          /publications/#humanerror          301
+/publication/lavender/            /publications/#lavender            301
+/publication/local_diffusion/     /publications/#localdiff           301
+/publication/mcpl/                /publications/#mcpl                301
+/publication/segment-anyword/     /publications/#segment-anyword     301
+/publication/*                    /publications/                     301
+/post/sleeping-and-mood-switch/   /notes/sleeping-and-mood-switch/   301
+/post/*                           /                                  301
+/authors/*                        /                                  301
+/author/*                         /                                  301
+/tag/*                            /publications/                     301
+/tags/*                           /publications/                     301
+/publication_types/*              /publications/                     301
+/slides/*                         /                                  301
+/privacy/                         /                                  301
+/terms/                           /                                  301
+/uploads/*                        /                                  302
+/index.xml                        /                                  301
