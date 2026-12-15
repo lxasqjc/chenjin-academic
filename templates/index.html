@@ -46,7 +46,7 @@
             <video controls playsinline preload="none" poster="{{ item.showcase.poster }}" aria-label="{{ item.showcase.label }}">
               <source src="{{ item.showcase.video }}" type="video/mp4">
             </video>
-            <figcaption>{{ item.showcase.caption | md }}</figcaption>
+            {% if item.showcase.caption %}<figcaption>{{ item.showcase.caption | md }}</figcaption>{% endif %}
           </figure>
           {% endif %}
           {% if item.links %}<p class="item-links">{% for l in item.links %}{% if l.url %}<span><a href="{{ l.url }}">{{ l.text }}</a>{% if l.venue %} <span class="venue">{{ l.venue }}</span>{% endif %}</span>{% else %}<span class="venue">{{ l.note }}</span>{% endif %}{% endfor %}</p>{% endif %}

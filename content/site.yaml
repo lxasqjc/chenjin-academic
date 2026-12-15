@@ -80,7 +80,6 @@ programmes:
           video: "https://astrazeneca.github.io/dime-web/assets/video/dime_video_169_voice_v6.mp4"
           poster: "/img/dime/poster.jpg"
           label: "DiME explained in 90 seconds, with narration"
-          caption: "DiME in 90 seconds, from the [project site](https://astrazeneca.github.io/dime-web/#video). Principles shown there were written by the model from its own attempts, without the answer."
         map: { date: 2026.85, tier: L, label: "DiME", venue: "preprint forthcoming" }
       - id: buildabench
         icon: evaluate
