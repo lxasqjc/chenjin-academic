@@ -73,6 +73,7 @@ programmes:
         role: First author
         desc: "A memory that lets a fixed language-model agent keep improving over repeated scientific investigations, without retraining or correct-answer labels. Tested on open-ended bioinformatics problems and a translational study in Crohn's disease."
         links:
+          - { text: "Website", url: "https://astrazeneca.github.io/dime-web/" }
           - { note: "Paper forthcoming" }
         map: { date: 2026.85, tier: L, label: "DiME", venue: "forthcoming" }
       - id: buildabench
