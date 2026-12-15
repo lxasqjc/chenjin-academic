@@ -71,10 +71,17 @@ programmes:
         icon: memory
         title: "DiME: Distilled Memory Evolution"
         role: First author
-        desc: "A memory that lets a fixed language-model agent keep improving over repeated scientific investigations, without retraining or correct-answer labels. Tested on open-ended bioinformatics problems and a translational study in Crohn's disease."
+        desc: "A memory that lets a fixed language-model agent keep improving over repeated scientific investigations, without retraining or correct-answer labels. On BioMysteryBench, Claude Opus 5.5 with DiME reaches 85.6%, above the best leaderboard entry, and DeepSeek V4.1 Flash rises from 67.8% to 76.7%. In a Crohn's disease study, four authors of the original *Nature* paper preferred DiME's interpretations in 67% of blind judgements."
         links:
-          - { note: "Paper forthcoming" }
-        map: { date: 2026.85, tier: L, label: "DiME", venue: "forthcoming" }
+          - { text: "Project site", url: "https://astrazeneca.github.io/dime-web/", venue: "interactive" }
+          - { text: "Explore the memory", url: "https://astrazeneca.github.io/dime-web/explore/" }
+          - { note: "Preprint forthcoming" }
+        showcase:
+          video: "https://astrazeneca.github.io/dime-web/assets/video/dime_video_169_voice_v6.mp4"
+          poster: "/img/dime/poster.jpg"
+          label: "DiME explained in 90 seconds, with narration"
+          caption: "DiME in 90 seconds, from the [project site](https://astrazeneca.github.io/dime-web/#video). Principles shown there were written by the model from its own attempts, without the answer."
+        map: { date: 2026.85, tier: L, label: "DiME", venue: "preprint forthcoming" }
       - id: buildabench
         icon: evaluate
         title: "Expert-in-the-loop evaluation"
@@ -186,6 +193,7 @@ programmes:
         map: { date: 2016.5, tier: L, label: "Digital rock", venue: "PhD thesis" }
 
 news:
+  - { when: "Dec 2026", text: "[DiME](https://astrazeneca.github.io/dime-web/) project site released: how a memory lets AI agents keep improving, with an interactive explorer and a 90-second video. Preprint to follow." }
   - { when: "2026", text: "Causal-Adapter and Stop the Flip-Flop accepted at ICML 2026, Latent Refinement Decoding at NeurIPS 2026 and HalluGen at CVPR 2026." }
   - { when: "2026", text: "ICML 2026 Gold Reviewer (top 25% of reviewers)." }
   - { when: "2026", text: "AstraZeneca R&D Award, with the team behind our agentic target-discovery platform." }

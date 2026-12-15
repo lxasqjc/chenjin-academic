@@ -41,6 +41,14 @@
         <div class="item-body">
           <h4>{{ item.title }}{% if item.role %} <span class="role">{{ item.role }}</span>{% endif %}</h4>
           <p class="desc">{{ item.desc | md }}</p>
+          {% if item.showcase %}
+          <figure class="showcase">
+            <video controls playsinline preload="none" poster="{{ item.showcase.poster }}" aria-label="{{ item.showcase.label }}">
+              <source src="{{ item.showcase.video }}" type="video/mp4">
+            </video>
+            <figcaption>{{ item.showcase.caption | md }}</figcaption>
+          </figure>
+          {% endif %}
           {% if item.links %}<p class="item-links">{% for l in item.links %}{% if l.url %}<span><a href="{{ l.url }}">{{ l.text }}</a>{% if l.venue %} <span class="venue">{{ l.venue }}</span>{% endif %}</span>{% else %}<span class="venue">{{ l.note }}</span>{% endif %}{% endfor %}</p>{% endif %}
         </div>
       </li>
