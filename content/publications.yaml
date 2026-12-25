@@ -7,6 +7,16 @@
 # map_label / map_label_pos: optional short name and placement (above | below) for the map
 # Author names follow arXiv.
 
+- id: dime
+  title: "Memory Enables Continual Improvement of Biomedical AI Agents"
+  short: DiME
+  authors: [Chen Jin, Kexin Xu, Hossein A. Rahmani, Mozhgan Saeidi, Colleen McGregor, Chloe Hyun-Jung Lee, David Fawkner-Corbett, Chaeeun Lee, Meng Zhou, Liqun Zhao, Jamie Albert Park, Yishu Malhotra, Amrutha Saseendran, Emine Yilmaz, Dino Oglic, Tom Diethe, Chris Rands, Sergio Arredondo, Greet De Baets, Daniel Muthas, Daniel J. B. Marks, Daniel C. Alexander, Mihaela van der Schaar, Agne Antanaviciute, Ryutaro Tanno, Philip Teare]
+  venue: "arXiv"
+  date: 2026-12
+  lane: agents
+  tier: L
+  links: { paper: "https://arxiv.org/abs/2612.24873", page: "https://astrazeneca.github.io/dime-web/" }
+
 - id: corefine
   title: "CoRefine: Confidence-Guided Self-Refinement for Adaptive Test-Time Compute"
   short: CoRefine
