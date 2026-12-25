@@ -148,7 +148,7 @@ def build_map(site, pubs):
         if (ROOT / f"static/img/work/{d['id']}.jpg").exists():   # featured figure, shown in the hover card
             tip["i"] = f"/img/work/{d['id']}.jpg"
         tip = json.dumps(tip)
-        cls = "dot" + (" dot-lead" if d["tier"] == "L" else "") + (" dot-future" if d["id"] == "dime" else "")
+        cls = "dot" + (" dot-lead" if d["tier"] == "L" else "")
         out.append(f'<a class="{cls}" href="{d["href"]}" data-tip="{html.escape(tip)}" style="--i:{i}">'
                    f'<title>{html.escape(d["label"])}: {html.escape(d["title"])} ({html.escape(d["venue"])})</title>'
                    f'<circle cx="{d["x"]:.1f}" cy="{d["y"]:.1f}" r="{d["r"]}" fill="{colour[d["lane"]]}"/></a>')
